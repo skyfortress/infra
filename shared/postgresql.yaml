@@ -18,6 +18,14 @@ spec:
               existingSecret: postgresql-credentials
               database: imggen
         primary:
+          # The chart's default "nano" preset (150m CPU / 192Mi) throttled queries and OOM-killed the server.
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
           persistence:
             enabled: true
             size: 10Gi
